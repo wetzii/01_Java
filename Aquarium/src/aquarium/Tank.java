@@ -1,6 +1,8 @@
 package aquarium;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.Iterator;
 
 public class Tank {
@@ -13,6 +15,7 @@ public class Tank {
 		this.name = name;
 		this.volumeLiters = volumeLiters;
 		this.waterType = waterType;
+		this.animals = new ArrayList<>();
 	}
 	
 	public void addAnimalToTank(Animal a) {
@@ -24,53 +27,96 @@ public class Tank {
 	}
 	
 	public void removeAnimalPerIndex(int index) {
-		Iterator<Animal> it = animals.iterator();
-
-		if(it.hasNext() && animals.get(it).equals(name)){
-
-		}
+	animals.remove(index);
 	}
 	
 	public void removeAllAnimalsWithSameType(String type) {
-		//TODO
+		Iterator<Animal> it = animals.iterator();
+		while(it.hasNext()) {
+			Animal a = it.next();
+			if(a.getType().equals(type)) {
+				it.remove();
+			}
+		}
 	}
 	
 	public void searchAnimalInTank(Animal a) {
-		//TODO
+		for(Animal an: animals){
+			if(an.equals(a)){
+				System.out.println("Tier gefunden: " + an);
+			}
+		}
 	}
 	
 	public void showAllAnimalsInTank() {
-		//TODO
+		for(Animal a: animals) {
+			System.out.println(a);
+		}
 	}
 	
 	public void showAllFishInTank() {
-		//TODO
+		for (Animal a: animals) {
+			if(a instanceof Fish) {
+				System.out.println(a);
+			}
+		}
 	}
 	
 	public void showAllReptilesInTank() {
-		//TODO
+		for (Animal a: animals) {
+			if(a instanceof Reptile) {
+				System.out.println(a);
+			}
+		}
 	}
 	
 	public void showPoisonousReptiles() {
-		//TODO
+		for (Animal a: animals) {
+			if(a instanceof Reptile) {
+				Reptile r = (Reptile) a;
+				if(r.isPoisonous()) {
+					System.out.println(r);
+				}
+			}
+		}
 	}
 	
 	public void showAllMammalsInTank() {
-		//TODO
+		for (Animal a: animals) {
+			if(a instanceof Mammal) {
+				System.out.println(a);
+			}
+		}
 	}
 	
 	public int getNumberOfAllAnimalsInTank() {
-		//TODO
-		return 0;
+		return animals.size();
 	}
 	
 	public void sortTankByAnimalName() {
-		//TODO 
+		Collections.sort(animals);
 	}
 	
 	public void sortTankByAnimalAge() {
-		//TODO alternavtive sorting: use Comparator
-	}
+    Collections.sort(animals, new Comparator<Animal>() {
+        @Override
+        public int compare(Animal a, Animal b) {
+            return Integer.compare(a.getAge(), b.getAge());
+        }
+    });
+}
 	
-	//TODO: equals() und toString()
+	@Override
+	public boolean equals(Object obj) {
+		if (obj == this) return true;
+		if (obj == null) return false;
+		if(obj.getClass() != this.getClass()) return false;
+		
+		Tank otherObj = (Tank) obj;
+		return this.name.equals(otherObj.name) && this.volumeLiters == otherObj.volumeLiters && this.waterType.equals(otherObj.waterType);
+	}
+	@Override
+	public String toString() {
+		return "Tank: " + name + ", Volume: " + volumeLiters + "l, Water Type: " + waterType;
+	}
 }

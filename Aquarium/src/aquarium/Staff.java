@@ -1,6 +1,7 @@
 package aquarium;
 
 import java.util.ArrayList;
+import java.util.Objects;
 
 public class Staff {
 	private String name;
@@ -9,7 +10,10 @@ public class Staff {
 	private ArrayList<String> tasks;	//Aufgaben, die eine angestellte Person im Aquarium zu erledigen hat
 	
 	public Staff(String name, int staffNr, String role) {
-		//TODO
+		this.name = name;
+		this.staffNr = staffNr;
+		this.role = role;
+		tasks = new ArrayList<>();
 	}
 	
 	public String getName() {return name;}
@@ -17,21 +21,39 @@ public class Staff {
 	public String getRole() {return role;}
 	
 	public void showAllTasks() {
-		//TODO
+		for(String task : tasks) {
+			System.out.println(task);
+		}
 	}
 	
 	public void addTask(String task) {
-		//TODO
+		tasks.add(task);
 	}
 	
 	public void hasTask(String task) {
-		//TODO check if Staff has this task
+		if(tasks.contains(task)){
+			System.out.println("Der Mitarbeiter " + name + " hat die Aufgabe: " + task	);
+		}
+		else {
+			System.out.println("Der Mitarbeiter " + name + " hat nichz die Aufgabe: " + task);
+		}
 	}
 	
 	public void completeTask(String task) {
-		//TODO remove completed Task
+		tasks.remove(task);
 	}
 	
-	//TODO: equals() und toString()
-	
+	@Override
+	public boolean equals(Object obj) {
+		if (obj == this) return true;
+		if (obj == null) return false;
+		if(obj.getClass() != this.getClass()) return false;
+		
+		Staff otherObj = (Staff) obj;
+		return this.name.equals(otherObj.name) && this.staffNr == otherObj.staffNr;
+	}
+	@Override
+	public int hashCode() {
+		return Objects.hash(this);
+	}
 }

@@ -2,7 +2,7 @@ package aquarium;
 
 import java.util.Objects;
 
-public class Animal {
+public class Animal implements Comparable<Animal>{
 	private String name;
 	private int age;
 	private String type;
@@ -41,6 +41,9 @@ public class Animal {
         return Objects.hash(this);
     }
 	
-	
+	@Override
+	public int compareTo(Animal a) {
+		return this.name.compareTo(a.getName());
+	}
 	
 }
