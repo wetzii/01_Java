@@ -57,9 +57,7 @@ public class Hall {
 			System.out.println(f);
 		}
 	}
-	public void sortFilms() {
-		films.sort(Comparator.comparingInt(Film::getFsk));
-	}
+	
 	public void clearHall() {
 		for (Customer c : costumers) {
 			c.getTicket().setTicket(false);

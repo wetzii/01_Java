@@ -1,6 +1,7 @@
 package kino;
 
 import java.util.ArrayList;
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class RunCode {
@@ -10,8 +11,10 @@ public class RunCode {
 	
 	
 	public static void main(String[] args) {
+		setupHall();
 		printMenu();
 		printLogo("Wilkommen");
+		pickFilm();
 		
 	}
 	//_________------------_______________------------________
@@ -22,13 +25,63 @@ public class RunCode {
 		cinema.getAvailableHalls().add(new Hall(1, "Halle 1", 50, cinema));
 		cinema.getAvailableHalls().add(new Hall(2, "Halle 2", 59, cinema));
 		cinema.getAvailableHalls().add(new Hall(3, "Halle 3", 52, cinema));
+		
+		cinema.addFilm(new Film("Fight Club",12, 1999, 140));
 	}
-
 	//_________------------_______________------------________
+	//++++++++++           Abfrage Methoden               ++++++++
+	//_________------------_______________------------________
+	public static Film pickFilm() {
+	    // WICHTIG: Falls die Liste leer ist, abfangen
+	    if (cinema.getAllFilms().isEmpty()) {
+	        System.out.println("Momentan sind keine Filme im System.");
+	        return null;
+	    }
+
+	    for (int i = 0; i < cinema.getAllFilms().size(); i++) {
+	        System.out.println((i + 1) + ".  --" + cinema.getAllFilms().get(i));
+	    }
+
+	    int index = -1;
+	    System.out.println("Gib die Zahl vom gewünschten Film ein: ");
+
+	    while (true) {
+	    	System.out.println("Eingabe:");
+	        try {
+	            index = scan.nextInt() - 1;
+
+	            if (index >= cinema.getAllFilms().size() || index < 0) {
+	                throw new ChoiceNotInRangeException("Liegt nicht im Wert");
+	            }
+	            break; 
+	        } catch (InputMismatchException e) {
+	            System.out.println("FEHLER: Falscher Datentyp. Bitte eine Zahl eingeben:");
+	            scan.next(); // WICHTIG: Den falschen Input aus dem Scanner löschen!
+	        } catch (ChoiceNotInRangeException e) {
+	            System.out.println("FEHLER: Eingabe liegt nicht im erlaubten Bereich!");
+	        }
+	        
+	    }
+	    return cinema.getAllFilms().get(index);
+	}
+	//_______------------_______________------------________
 	//++++++++++           Logik Methoden               ++++++++
 	//_________------------_______________------------________
 	public static void showAllHall() {
-		
+		System.out.println("Verfügbare Halls:");
+		for(Hall h: cinema.getAvailableHalls()){
+			System.out.println(h);
+		}
+		System.out.println("Nicht vrfügbare Halls:");
+		for(Hall h: cinema.getRenovatedHalls()){
+			System.out.println(h);
+		}
+	}
+	public static void addFilmToRepo() {
+		cinema.addFilm(pickFilm());
+	}
+	public static void addFilmToHall() {
+		 
 	}
 	//_________------------_______________------------________
 	//++++++++++           Print Methoden               ++++++++

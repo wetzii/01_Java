@@ -7,12 +7,11 @@ public class Film implements Comparable<Film>{
 	private int year;
 	private int minutes;
 	
-	public Film(String title, int fsk, int year, int minutes, Cinema cinema) {
+	public Film(String title, int fsk, int year, int minutes) {
 		this.title = title;
 		this.fsk = fsk;
 		this.year = year;
 		this.minutes = minutes;
-		cinema.addFilm(this);
 	}
 	public String getTitle() {
 		return title;
