@@ -1,6 +1,7 @@
 package kino;
 
 import java.util.ArrayList;
+import java.util.Objects;
 import java.util.Random;
 
 public class Cinema {
@@ -65,25 +66,14 @@ public class Cinema {
 		registeredCustomers.add(customer);
 	}
 
-	public void sellTicket(int customerNr, int hallNr, String title) {
-		Customer customer = findCustomer(customerNr);
-		Hall hall = findHall(hallNr);
-		Film film = findFilm(title);
-		
-		if (customer == null) throw new IllegalArgumentException("Kunde nicht gefunden: " + customerNr);
-		if (hall == null) throw new IllegalArgumentException("Saal nicht gefunden: " + hallNr);
-		if (film == null) throw new IllegalArgumentException("Film nicht gefunden: " + title);
-		if (customer.getTicket() != null && customer.getTicket().getValid()) throw new IllegalStateException("Kunde hat bereits ein gültiges Ticket.");
-		
-		int seatNr = hall.getCostumers().size() + 1;
-		
-		Ticket ticket = new Ticket(hall, film, seatNr, true);
-		customer.setTicket(ticket);
+	public void sellTicket(Customer customer, Hall hall, Film film, Ticket ticket) {
+		if(customer.getTicket() == null || customer.getTicket().getValid() == false) {
+			Ticket soldTicket = new Ticket(hall, film, hall.getCostumers().size(), true);
+			hall.getCostumers().add(customer);}
+		else {System.out.println("Es existiert bereits ein gültiges Ticket");}
 	}
 
 	public void renovateHall() {
-		if (availableHalls.isEmpty()) throw new IllegalStateException("Keine verfügbaren Säle.");
-		
 		Random rand = new Random();
 		int index = rand.nextInt(availableHalls.size());
 		Hall hall = availableHalls.get(index);
@@ -95,8 +85,6 @@ public class Cinema {
 	}
 
 	public void finishHallRenovation() {
-		if (renovatedHalls.isEmpty()) throw new IllegalStateException("Keine Säle in Renovierung.");
-		
 		Random rand = new Random();
 		int index = rand.nextInt(renovatedHalls.size());
 		Hall hall = renovatedHalls.get(index);
@@ -139,4 +127,22 @@ public class Cinema {
 		}
 		return null;
 	}
+
+	@Override
+	public int hashCode() {
+		return Objects.hash(allFilms, availableHalls, city, name, registeredCustomers, renovatedHalls);
+	}
+
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj) return true;
+		if (obj == null) return false;
+		if (getClass() != obj.getClass()) return false;
+		Cinema other = (Cinema) obj;
+		return Objects.equals(allFilms, other.allFilms) && Objects.equals(availableHalls, other.availableHalls)
+				&& Objects.equals(city, other.city) && Objects.equals(name, other.name)
+				&& Objects.equals(registeredCustomers, other.registeredCustomers)
+				&& Objects.equals(renovatedHalls, other.renovatedHalls);
+	}
+	
 }
