@@ -1,6 +1,6 @@
 package space_Wetzlhuetter;
 
-public class LifeSupportDevice extends SpaceEquipment {
+public class LifeSupportDevice extends SpaceEquipment implements Maintable {
     
     private String supportedResource;
     private boolean criticalSystem;

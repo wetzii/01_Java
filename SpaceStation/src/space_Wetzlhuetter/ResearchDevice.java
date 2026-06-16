@@ -2,7 +2,7 @@ package space_Wetzlhuetter;
 
 
 
-public class ResearchDevice extends SpaceEquipment{
+public class ResearchDevice extends SpaceEquipment implements Maintable{
 	
 	private String researchField;
     private double dataOutputPerHour;

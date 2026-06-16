@@ -1,7 +1,7 @@
 package space_Wetzlhuetter;
 
 
-public class SpaceEquipment implements Comparable<SpaceEquipment>, Maintable{
+public class SpaceEquipment implements Comparable<SpaceEquipment>{
 	// countEquipmentIds
 //• equipmentId (Start bei 667)
 //• name
@@ -52,19 +52,8 @@ public class SpaceEquipment implements Comparable<SpaceEquipment>, Maintable{
         // 3- ID aufsteigens aufsteigend
         return Integer.compare(this.personalID, other.getPersonalID());
     }
-	@Override //Bei diesen Methoden werden immer Standartwerte genomme ich sollte das nacher Noch Overriden und neu machen in den Childklassen
-	public boolean needsMaintenance() {
-		return false;
-	}
-	@Override
-	public double calculateMaintenanceCost() {
-		return 0;
-	}
-	@Override
-	public void setDeadLine(String dateString) {
-	//Einfach leer ,uss dann  halt bei anderen erst was machen jetzt noch nivht
-		
-	}
+
+
 	@Override
 	public String toString() {
 		return "ID: " + personalID + "\nName: " + nameString + "\nZuständiger Engineer: "

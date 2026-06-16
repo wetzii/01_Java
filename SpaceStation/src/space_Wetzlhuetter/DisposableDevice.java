@@ -27,17 +27,9 @@ public class DisposableDevice extends SpaceEquipment {
         return "Dieses Gerät ist ein Einwegartikel. Es wird nach Gebrauch ersetzt und nicht gewartet!";
     }
 
-    // Einweggeräte müssen laut Angabe nicht gewartet werden, daher immer false
-    @Override
-    public boolean needsMaintenance() {
-        return false;
-    }
 
-    // Einweggeräte verursachen keine Wartungskosten, daher immer 0.0
-    @Override
-    public double calculateMaintenanceCost() {
-        return 0.0;
-    }
+
+
 
  
     public void useDevice() { //ZUsatz-Methode

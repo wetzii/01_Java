@@ -1,7 +1,7 @@
 package space_Wetzlhuetter;
 
 public interface Maintable {
-	boolean needsMaintenance();
-	double calculateMaintenanceCost();
-	void setDeadLine(String dateString);	
+	public abstract boolean needsMaintenance();
+	public abstract double calculateMaintenanceCost();
+	public abstract String  getMaintenanceDeadline();	
 }

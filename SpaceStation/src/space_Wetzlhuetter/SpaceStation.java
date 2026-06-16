@@ -1,6 +1,7 @@
 package space_Wetzlhuetter;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.TreeSet;
 import java.util.Iterator;
@@ -17,6 +18,9 @@ public class SpaceStation {
 	}
 	public String getName() {
 		return name;
+	}
+	private double getMaintenanceCost(SpaceEquipment s) {
+		return((Maintable) s).calculateMaintenanceCost();
 	}
 	public void addEquipment(SpaceEquipment s) {
 		equipmentList.add(s);
@@ -54,21 +58,11 @@ public class SpaceStation {
     }
 	public void printMaintenanceRequired() {
         System.out.println("--- Wartung dringend erforderlich ---");
-        for (SpaceEquipment eq : equipmentList) {
-            if (eq.needsMaintenance()) {
-                System.out.println(eq);
-            }
-        }
-    }
-	public void printSortedByMaintenanceCost() {
-        System.out.println("--- Geräte sortiert nach Wartungskosten ---");
-        ArrayList<SpaceEquipment> maintainables = new ArrayList<>();
-        for (SpaceEquipment eq : equipmentList) {
-        	//ALle die 0 sind weg und dadurch auch die EInwegsachen
-            if (eq.calculateMaintenanceCost() > 0) {
-                maintainables.add(eq);
-            }
-        }
+       for(SpaceEquipment e: equipmentList) {
+    	   if(e instanceof Maintable&& ((Maintable) e).needsMaintenance()) {
+    		   System.out.println(e);
+    	   }
+       }
 	}
 	public void printByEngineer(Engineer engineer) {
         System.out.println("--- Geräte für Engineer: " + engineer.getName() + " ---");
@@ -78,4 +72,23 @@ public class SpaceStation {
             }
         }
     }
+	public void printByMaintenanceCost() {
+		ArrayList<SpaceEquipment> maintanableEquipment = new ArrayList<SpaceEquipment>();
+		
+		for(SpaceEquipment s: equipmentList) {
+			if(s instanceof Maintable) {
+				maintanableEquipment.add(s);
+			}
+		}
+		
+		maintanableEquipment.sort(
+			    Comparator
+			        .comparingDouble(this::getMaintenanceCost)
+			        .reversed()
+			        .thenComparing(SpaceEquipment::getNameString)
+			);
+		for(SpaceEquipment s: maintanableEquipment) {
+			System.out.println(s);
+		}
+	}
 }
