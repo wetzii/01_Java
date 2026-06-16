@@ -65,7 +65,6 @@ public class RunCode {
     //Berechnungen und Services testen
     private static void executeMaintenanceTests() {
         station.printMaintenanceRequired();
-        station.printByMaintenanceCost();
     }
 
     //Löschfunktionen testen
